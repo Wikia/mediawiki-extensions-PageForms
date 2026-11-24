@@ -126,7 +126,7 @@ class PFHooks {
 		$parser->setFunctionHook( 'default_form', [ 'PFDefaultForm', 'run' ] );
 		$parser->setFunctionHook( 'forminput', [ 'PFFormInputParserFunction', 'run' ] );
 		$parser->setFunctionHook( 'formlink', [ 'PFFormLink', 'run' ] );
-		$parser->setFunctionHook( 'formredlink', [ 'PFFormRedLink', 'run' ] );
+		$parser->setFunctionHook( 'formredlink', [ 'PFFormRedLink', 'runWithFrame' ], Parser::SFH_OBJECT_ARGS );
 		$parser->setFunctionHook( 'queryformlink', [ 'PFQueryFormLink', 'run' ] );
 		$parser->setFunctionHook( 'arraymap', [ 'PFArrayMap', 'run' ], Parser::SFH_OBJECT_ARGS );
 		$parser->setFunctionHook( 'arraymaptemplate', [ 'PFArrayMapTemplate', 'run' ], Parser::SFH_OBJECT_ARGS );
