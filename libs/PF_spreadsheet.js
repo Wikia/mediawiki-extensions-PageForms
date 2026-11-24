@@ -230,8 +230,13 @@ const dataValues = [];
 
 	// Decode values
 	jexcel.prototype.decodeValues = function( value ) {
-		value = $('<div />').html( value ).text();
-		return value;
+		if ( value === null || value === undefined ) {
+			return '';
+		}
+		// Template content is inert: it does not run scripts or load images.
+		const template = document.createElement( 'template' );
+		template.innerHTML = String( value );
+		return template.content.textContent;
 	}
 
 	jexcel.prototype.deleteRow = function( spreadsheetID, rowNum ) {
@@ -417,6 +422,13 @@ const dataValues = [];
 			if ( allowedValues !== undefined ) {
 				jExcelType = 'dropdown';
 				columnAttributes['source'] = allowedValues;
+				// jSuites shows the dropdown item names as HTML.
+				columnAttributes['filter'] = function ( el, cell, x, y, source ) {
+					return source.map( ( value ) => ( {
+						id: value,
+						name: mw.html.escape( String( value ) )
+					} ) );
+				};
 				if ( templateParam['list'] === true ) {
 					columnAttributes['multiple'] = true;
 				}
@@ -720,7 +732,7 @@ const dataValues = [];
 							myData[rowNum].push( jExcelValue );
 							dataValues[spreadsheetID][rowNum][columnName] = jExcelValue;
 						} else if ( columnName === manageColumnTitle ) {
-							let cellContents = '<span class="save-or-cancel" style="display: none" id="page-span-' + pageName + '">' +
+							let cellContents = '<span class="save-or-cancel" style="display: none" id="page-span-' + mw.html.escape( String( pageName ) ) + '">' +
 								'<a href="#" class="save-changes">' + saveIcon + '</a> | ' +
 								'<a href="#" class="cancel-changes">' + cancelIcon + '</a>' +
 								'</span>';
@@ -767,7 +779,7 @@ const dataValues = [];
 							realDefaultValue = window.pfGenerateUUID();
 						}
 						const $curCell = $newRow.find("td:nth-child(" + ( columnNum + 2 ) + ")");
-						$curCell.html(realDefaultValue);
+						$curCell.text( jexcel.prototype.decodeValues( realDefaultValue ) );
 					}
 					const $cell = $newRow.find("td").last();
 					let manageCellContents = '';
