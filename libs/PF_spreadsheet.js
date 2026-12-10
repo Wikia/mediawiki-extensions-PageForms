@@ -868,7 +868,7 @@ const dataValues = [];
 					if ( columnLabel == undefined ) {
 						continue;
 					}
-					$(table).find('thead').find('td[data-x=' + columnNum + ']').html(columnLabel);
+					$(table).find('thead').find('td[data-x=' + columnNum + ']').text(columnLabel);
 				}
 
 				if ( editMultiplePages !== undefined ) {
