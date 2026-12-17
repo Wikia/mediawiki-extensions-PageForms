@@ -1727,9 +1727,10 @@ END;
 
 			$multipleTemplateHTML = '';
 			if ( $tif ) {
+				$introHTML = Sanitizer::escapeHtmlAllowEntities( $tif->getIntro() ?? '' );
 				if ( $tif->getLabel() != null ) {
-					$fieldsetStartHTML = "<fieldset>\n" . Html::element( 'legend', null, $tif->getLabel() ) . "\n";
-					$fieldsetStartHTML .= $tif->getIntro();
+					$fieldsetStartHTML = "<fieldset>\n" . Html::element( 'legend', [], $tif->getLabel() ) . "\n";
+					$fieldsetStartHTML .= $introHTML;
 					if ( !$tif->allowsMultiple() ) {
 						$form_text .= $fieldsetStartHTML;
 					} elseif ( $tif->allowsMultiple() && $tif->getInstanceNum() == 0 ) {
@@ -1737,10 +1738,10 @@ END;
 					}
 				} else {
 					if ( !$tif->allowsMultiple() ) {
-						$form_text .= $tif->getIntro();
+						$form_text .= $introHTML;
 					}
 					if ( $tif->allowsMultiple() && $tif->getInstanceNum() == 0 ) {
-						$multipleTemplateHTML .= $tif->getIntro();
+						$multipleTemplateHTML .= $introHTML;
 					}
 				}
 			}
@@ -2105,7 +2106,7 @@ END;
 				$inputName .= '_translate_number_tag';
 			}
 			$translateTag = $form_field->getFieldArg( 'translate_number_tag' );
-			$text .= "<input type='hidden' name='$inputName' value='$translateTag'/>";
+			$text .= Html::hidden( $inputName, $translateTag );
 		}
 	}
 

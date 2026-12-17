@@ -35,7 +35,13 @@ class PFFormLinker {
 		return $props[$pageID]['PFDefaultForm'] ?? $props[$pageID]['SFDefaultForm'] ?? null;
 	}
 
-	public static function createPageWithForm( $title, $formName, $inQueryArr ) {
+	/**
+	 * @param Title $title
+	 * @param string $formName
+	 * @param array $inQueryArr
+	 * @param string[] $requesterNames Users who must be allowed to create the page
+	 */
+	public static function createPageWithForm( $title, $formName, $inQueryArr, array $requesterNames = [] ) {
 		/** @var PFFormPrinter $wgPageFormsFormPrinter */
 		global $wgPageFormsFormPrinter, $wgOut;
 
@@ -67,6 +73,8 @@ class PFFormLinker {
 			}
 		}
 		$params['user_id'] = $userID;
+		$params['requesters'] = $requesterNames;
+		$params['create_only'] = true;
 		$params['page_text'] = $pageText;
 		$job = new PFCreatePageJob( $title, $params );
 		MediaWikiServices::getInstance()->getJobQueueGroup()->push( $job );
