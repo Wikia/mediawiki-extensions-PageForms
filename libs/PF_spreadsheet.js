@@ -870,7 +870,9 @@ const dataValues = [];
 					if ( columnLabel == undefined ) {
 						continue;
 					}
-					$(table).find('thead').find('td[data-x=' + columnNum + ']').text(columnLabel);
+					// The label comes HTML-encoded from the form definition;
+					// decode it once in an inert element, then insert as text.
+					$(table).find('thead').find('td[data-x=' + columnNum + ']').text( jexcel.prototype.decodeValues( columnLabel ) );
 				}
 
 				if ( editMultiplePages !== undefined ) {
