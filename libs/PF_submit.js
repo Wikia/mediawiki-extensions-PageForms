@@ -177,6 +177,7 @@
 			const data = {
 				action: 'pfautoedit',
 				format: 'json',
+				token: mw.user.tokens.get( 'csrfToken' ),
 				query: collectData() // add form values to the data
 			};
 

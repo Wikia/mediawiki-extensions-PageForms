@@ -126,7 +126,7 @@ class PFHooks {
 		$parser->setFunctionHook( 'default_form', [ 'PFDefaultForm', 'run' ] );
 		$parser->setFunctionHook( 'forminput', [ 'PFFormInputParserFunction', 'run' ] );
 		$parser->setFunctionHook( 'formlink', [ 'PFFormLink', 'run' ] );
-		$parser->setFunctionHook( 'formredlink', [ 'PFFormRedLink', 'run' ] );
+		$parser->setFunctionHook( 'formredlink', [ 'PFFormRedLink', 'runWithFrame' ], Parser::SFH_OBJECT_ARGS );
 		$parser->setFunctionHook( 'queryformlink', [ 'PFQueryFormLink', 'run' ] );
 		$parser->setFunctionHook( 'arraymap', [ 'PFArrayMap', 'run' ], Parser::SFH_OBJECT_ARGS );
 		$parser->setFunctionHook( 'arraymaptemplate', [ 'PFArrayMapTemplate', 'run' ], Parser::SFH_OBJECT_ARGS );
@@ -352,6 +352,10 @@ class PFHooks {
 		}
 		// Exit if we aren't in the "Form" namespace.
 		if ( $editpage->getArticle()->getTitle()->getNamespace() != PF_NS_FORM ) {
+			return;
+		}
+		// Another site can send a preview request. Thus, require a valid edit token.
+		if ( !$editpage->getContext()->getUser()->matchEditToken( $request->getVal( 'wpEditToken' ) ) ) {
 			return;
 		}
 
